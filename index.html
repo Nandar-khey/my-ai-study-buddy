@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="my" data-lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ဘဒီဘော့ — သင်၏ ပျော်ရွှင်ဖွယ် လေ့လာရေးမိတ်ဆွေ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <div class="lang-bar" role="group" aria-label="Language">
+      <button type="button" id="lang-en" class="lang-btn" data-lang-choice="en" aria-pressed="false">
+        English
+      </button>
+      <button type="button" id="lang-my" class="lang-btn is-active" data-lang-choice="my" aria-pressed="true">
+        မြန်မာ
+      </button>
+    </div>
+
+    <header class="hero">
+      <span class="hero-icon" aria-hidden="true">🤖</span>
+      <h1 id="hero-title">ဘဒီဘော့ — သင်၏ ပျော်ရွှင်ဖွယ် လေ့လာရေးမိတ်ဆွေ</h1>
+      <p id="hero-desc" class="hero-desc">ဟေး ကျောင်းသားကောင်းလေး! 🌟 ဘာသာရပ်ရွေးပြီး ခေါင်းစဉ်ထည့်ပါ — ပျော်ရွှင်ဖွယ် လေ့လာရေးအကြံပြုချက်တွေ ပေးမယ်!</p>
+    </header>
+
+    <section class="card study-card">
+      <form id="study-form" class="study-form" novalidate>
+        <div class="field">
+          <label for="subject" id="label-subject">ဘာသာရပ်</label>
+          <select id="subject" name="subject" required aria-required="true">
+            <option value="math">သင်္ချာ</option>
+            <option value="science">သိပ္ပံ</option>
+            <option value="english">အင်္ဂလိပ်</option>
+            <option value="history">သမိုင်း</option>
+            <option value="myanmar">မြန်မာ</option>
+            <option value="other">အခြား</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="topic" id="label-topic">ခေါင်းစဉ်</label>
+          <input
+            type="text"
+            id="topic"
+            name="topic"
+            placeholder="ဥပမာ - အပိုင်းကိန်းများ"
+            data-placeholder-en="e.g. Fractions"
+            data-placeholder-my="ဥပမာ - အပိုင်းကိန်းများ"
+            required
+            aria-required="true"
+            autocomplete="off"
+          >
+          <p id="topic-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" id="help-btn" class="help-btn">ဘဒီဘော့၊ စလိုက်ကြရအောင်! 🚀</button>
+      </form>
+    </section>
+
+    <section class="card mini-quiz-card" id="mini-quiz" aria-labelledby="mini-quiz-heading">
+      <h2 id="mini-quiz-heading" class="mini-quiz-heading">မီနီဉာဏ်စမ်းမေးခွန်း 🧠</h2>
+      <p id="mini-quiz-intro" class="mini-quiz-intro">အဖြေတစ်ခု နှိပ်ပါ — ဘဒီဘော့ မှန်မှား ပြောပြပေးမယ်!</p>
+      <div id="mini-quiz-questions" class="mini-quiz-questions"></div>
+    </section>
+
+    <section id="results" class="card results-card" aria-live="polite">
+      <h2 id="results-heading" class="results-heading">ဘဒီဘော့၏ လေ့လာရေးလမ်းညွှန် 📖</h2>
+
+      <div id="results-empty" class="results-empty is-visible">
+        <span class="empty-icon" aria-hidden="true">😊✨</span>
+        <p id="results-empty-text">စိတ်ဝင်စားဖွယ် တစ်ခုခု လေ့လာဖို့ အဆင်သင့်ပြီလား? ခေါင်းစဉ်ရွေးပြီး ခလုတ်နှိပ်ပါ — ဘဒီဘော့ ကူညီပေးမယ်! 💪</p>
+      </div>
+
+      <div id="results-loading" class="results-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p id="results-loading-text">ဘဒီဘော့ က ပျော်ရွှင်ဖွယ် အရာတစ်ခု ပြင်ဆင်နေပါတယ်… 🍳✨</p>
+      </div>
+
+      <div id="results-content" class="results-content"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
